@@ -1,0 +1,50 @@
+# Aturan sistem korosi. Score, zona, dan batas area adalah USULAN tim.
+zones:
+  - {id: 1, name: Kabin dan body}
+  - {id: 2, name: Blade atau bucket}
+  - {id: 3, name: Frame dan bracket}
+  - {id: 4, name: Hose dan fitting}
+  - {id: 5, name: Track atau axle}
+  - {id: 6, name: Bottom guard}
+
+scores:
+  0: {sign: Cat utuh, action: Washing rutin sesuai WI, pic: Mekanik}
+  1: {sign: Cat pudar, action: Touch-up di PS berikutnya, pic: Mekanik}
+  2: {sign: Cat retak atau terkelupas, action: MO repainting untuk zona tersebut, pic: Planner}
+  3: {sign: Bercak cokelat atau karat permukaan, action: MO prioritas di jeda operasi terdekat, pic: Planner}
+  4: {sign: Karat berat atau pelat menipis, action: Cek struktur sebelum unit dipakai lagi, pic: Foreman}
+
+photo_qc:
+  min_width: 1280
+  min_height: 720
+  min_sharpness: 60.0     # variance of Laplacian setelah foto dikecilkan. Setel ulang dengan foto lapangan.
+  min_brightness: 45
+  max_brightness: 215
+
+segmentation:
+  classes: [baik, cat_rusak, karat_permukaan, karat_berat]
+  image_size: 512
+  # Persen area minimal di foto supaya sebuah kelas dihitung. USULAN awal 0,5%.
+  min_area_pct: {cat_rusak: 0.5, karat_permukaan: 0.5, karat_berat: 0.5}
+  score_by_class: {cat_rusak: 2, karat_permukaan: 3, karat_berat: 4}
+
+coating_qc:
+  plate_temp_c: [10, 40]        # CONTOH, sesuaikan dengan WI coating
+  primer_dry_hours: 18          # CONTOH, sesuaikan dengan WI coating
+  max_salt_mg_m2: 20            # USULAN awal (Zimmermann dkk., 2020). Sesuaikan data sheet cat.
+  max_rh_pct: null              # isi dari data sheet cat
+  dft_min_um: null              # isi dari data sheet cat
+  dft_max_um: null
+  min_dft_readings: 5           # USULAN
+
+agreement:
+  target_exact: 0.80            # score sama di 8 dari 10 foto
+
+thickness:                      # perkiraan laju korosi. Hanya untuk plat yang catnya sudah rusak.
+  zones: [1, 2, 3, 5, 6]        # hose dan fitting tidak diukur
+  first_year_um: [80, 700]      # ISO 9223, baja karbon, kategori C5 sampai CX, µm di tahun pertama
+  exponent: [0.3, 1.0]          # USULAN. 1 berarti laju tetap, di bawah 1 berarti makin lambat
+  gauge_error_mm: 0.1           # USULAN. Isi dari sertifikat kalibrasi alat
+  min_days_between: 90          # USULAN
+  min_test_points: 10           # USULAN. Titik dengan 3 pengukuran untuk menguji model
+  minimum_mm: {}                # tebal minimum per zona dari SPV atau manual unit, contoh {3: 8.0}

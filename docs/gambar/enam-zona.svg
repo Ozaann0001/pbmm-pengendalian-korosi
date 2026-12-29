@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Gambar bulldozer dengan enam zona. Warna zona menunjukkan corrosion score 0 sampai 4, dengan tindakan di sebelahnya." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Gambar bulldozer dengan enam zona. Warna zona menunjukkan corrosion score 0 sampai 4, dengan tindakan di sebelahnya.</title>
+<rect width="1200" height="500" rx="10" fill="#e3ebee"/>
+<text x="48" y="62" font-size="28" fill="#20282b" font-weight="600" text-anchor="start">Satu unit, enam zona, satu score per zona</text>
+<text x="48" y="94" font-size="18" fill="#4d5b61" font-weight="400" text-anchor="start">Mekanik mengambil foto, Foreman menentukan score. Score 2 ke atas menjadi usulan repainting.</text>
+<g transform="translate(28,82) scale(1.42)">
+<path d="M165 112 H262 V48 H356 L368 112 V166 H165 Z" fill="#f5b800" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="306" y="116" font-size="17" fill="#20282b" font-weight="700" text-anchor="middle">1</text>
+<path d="M76 116 L162 128 V144 L78 134 Z" fill="#e6d08a" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="118" y="136" font-size="17" fill="#20282b" font-weight="700" text-anchor="middle">4</text>
+<path d="M34 92 Q70 160 44 232 H70 Q92 160 62 92 Z" fill="#9c4526" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="65" y="168" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<path d="M74 184 L150 172 H372 V190 H232 L78 208 Z" fill="#d8894e" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="262" y="187" font-size="17" fill="#20282b" font-weight="700" text-anchor="middle">3</text>
+<path d="M150 196 H372 Q402 196 402 218 Q402 242 372 242 H150 Q120 242 120 218 Q120 196 150 196 Z" fill="#e6d08a" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="262" y="226" font-size="17" fill="#20282b" font-weight="700" text-anchor="middle">5</text>
+<path d="M176 250 H346 V268 H176 Z" fill="#4f1f14" stroke="#20282b" stroke-width="2.4" stroke-linejoin="round"/><text x="262" y="266" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+</g>
+<rect x="690" y="140" width="48" height="48" rx="6" fill="#f5b800"/>
+<text x="714" y="172" font-size="22" fill="#20282b" font-weight="700" text-anchor="middle">0</text>
+<text x="756" y="160" font-size="19" fill="#20282b" font-weight="600" text-anchor="start">Cat utuh</text>
+<text x="756" y="183" font-size="17" fill="#4d5b61" font-weight="400" text-anchor="start">Washing rutin</text>
+<rect x="690" y="206" width="48" height="48" rx="6" fill="#e6d08a"/>
+<text x="714" y="238" font-size="22" fill="#20282b" font-weight="700" text-anchor="middle">1</text>
+<text x="756" y="226" font-size="19" fill="#20282b" font-weight="600" text-anchor="start">Cat pudar</text>
+<text x="756" y="249" font-size="17" fill="#4d5b61" font-weight="400" text-anchor="start">Touch-up di PS berikutnya</text>
+<rect x="690" y="272" width="48" height="48" rx="6" fill="#d8894e"/>
+<text x="714" y="304" font-size="22" fill="#20282b" font-weight="700" text-anchor="middle">2</text>
+<text x="756" y="292" font-size="19" fill="#20282b" font-weight="600" text-anchor="start">Cat retak atau terkelupas</text>
+<text x="756" y="315" font-size="17" fill="#4d5b61" font-weight="400" text-anchor="start">MO repainting</text>
+<rect x="690" y="338" width="48" height="48" rx="6" fill="#9c4526"/>
+<text x="714" y="370" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="756" y="358" font-size="19" fill="#20282b" font-weight="600" text-anchor="start">Karat permukaan</text>
+<text x="756" y="381" font-size="17" fill="#4d5b61" font-weight="400" text-anchor="start">MO prioritas</text>
+<rect x="690" y="404" width="48" height="48" rx="6" fill="#4f1f14"/>
+<text x="714" y="436" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="756" y="424" font-size="19" fill="#20282b" font-weight="600" text-anchor="start">Karat berat atau plat menipis</text>
+<text x="756" y="447" font-size="17" fill="#4d5b61" font-weight="400" text-anchor="start">Cek struktur dulu</text>
+</svg>
