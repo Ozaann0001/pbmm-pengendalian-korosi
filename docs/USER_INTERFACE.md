@@ -1,4 +1,4 @@
-# Antarmuka
+# User interface
 
 Dashboard ini dibuat untuk dipakai dengan HP di samping unit. Tombolnya besar, menunya di bawah layar, dan foto langsung diperiksa saat dikirim. Halaman Verifikasi menampilkan foto asli dan peta kerusakan bergantian, mengikuti gambar Base dan Overlay di dokumentasi [corrosion_cs_classification](https://github.com/beric7/corrosion_cs_classification).
 
@@ -12,7 +12,7 @@ Dashboard ini dibuat untuk dipakai dengan HP di samping unit. Tombolnya besar, m
 | Coating | Foreman | Checklist setelah repainting. Setiap nilai langsung ditandai lolos atau belum |
 | Tindakan | Planner, Foreman | Usulan MO dari score yang sudah diverifikasi |
 
-![Halaman Coating](gambar/coating.png)
+![Halaman Coating](images/coating.png)
 
 ## Aturan tampilan
 
@@ -30,4 +30,4 @@ Dashboard ini dibuat untuk dipakai dengan HP di samping unit. Tombolnya besar, m
 | `style.css` | Warna dan tata letak. Warna utama ada di `:root` |
 | `ui.js` | Akses API, format angka, dan dialog |
 
-Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu peran disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.
+Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu role disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.

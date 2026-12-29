@@ -1,4 +1,4 @@
-# Arsitektur dan peta kode
+# Architecture
 
 ```
 Foto 6 zona ─> quality check foto ─> model segmentasi ─> score usulan ─> Foreman ─> score akhir
@@ -14,7 +14,7 @@ Prinsip yang perlu dijaga saat kode dikembangkan:
 4. Semua batas ada di `configs/*.yaml`, tidak ditulis di kode.
 5. Nilai yang belum ada ditampilkan kosong, tidak ditebak.
 
-## Peta kode
+## Project structure
 
 | File | Tugas |
 |---|---|
@@ -34,11 +34,11 @@ Prinsip yang perlu dijaga saat kode dikembangkan:
 | `core/units.py` | Format kode unit dan import daftar unit |
 | `core/modules.py` | Temukan modul yang terpasang |
 | `api/app.py` | API bersama |
-| `api/static/` | Dashboard khusus sistem ini, lihat [ANTARMUKA.md](ANTARMUKA.md) |
+| `api/static/` | Dashboard khusus sistem ini, lihat [USER_INTERFACE.md](USER_INTERFACE.md) |
 
-## Peran pengguna
+## User roles
 
-| Peran | Akses utama |
+| Role | Akses utama |
 |---|---|
 | mekanik | Kirim foto inspeksi, isi tebal plat |
 | foreman | Verifikasi score, isi tebal plat dan quality check coating |
@@ -49,17 +49,17 @@ Prinsip yang perlu dijaga saat kode dikembangkan:
 
 Dokumentasi API otomatis tersedia di `/docs` kalau aplikasi dijalankan dengan `PBMM_DEV=1`. Di server halaman itu ditutup.
 
-Kunci API cukup untuk pilot. Sebelum dipakai semua unit, ganti `api/auth.py` dengan login perusahaan (misalnya Microsoft Entra ID).
-Semua pemeriksaan peran lewat file tersebut, jadi bagian lain tidak perlu diubah.
+API key cukup untuk pilot. Sebelum dipakai semua unit, ganti `api/auth.py` dengan login perusahaan (misalnya Microsoft Entra ID).
+Semua pemeriksaan role lewat file tersebut, jadi bagian lain tidak perlu diubah.
 
-## Perubahan tabel
+## Database migration
 
 Tabel dibuat otomatis saat pertama kali jalan, tetapi kolom baru tidak ditambahkan otomatis.
 Pasang Alembic sebelum mengubah tabel di server yang sudah berisi data.
 
 ## Hubungan dengan dua sistem lain
 
-Sistem maintenance dan QHSE berdiri sendiri, dengan database dan server masing-masing. Kalau repainting perlu tampil di sistem maintenance, sistem itu bisa membaca `GET /api/alerts` di sini dengan kunci berperan `sistem`. Daftar unit di-import dari `daftar_unit.csv`. Kalau unit bertambah, import ulang file terbarunya.
+Sistem maintenance dan QHSE berdiri sendiri, dengan database dan server masing-masing. Kalau repainting perlu tampil di sistem maintenance, sistem itu bisa membaca `GET /api/alerts` di sini dengan API key ber-role `sistem`. Daftar unit di-import dari `daftar_unit.csv`. Kalau unit bertambah, import ulang file terbarunya.
 
 Ketiga sistem memakai nama paket Python `pbmm` dan perintah `pbmm`. Pasang di virtual environment atau container yang berbeda.
 

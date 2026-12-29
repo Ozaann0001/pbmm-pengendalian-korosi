@@ -2,7 +2,7 @@ FROM python:3.13-slim
 WORKDIR /app
 COPY pyproject.toml ./
 COPY src ./src
-# Latihan model tidak memakai image ini, lihat docs/PELATIHAN_MODEL.md.
+# Latihan model tidak memakai image ini, lihat docs/MODEL_TRAINING.md.
 RUN pip install --no-cache-dir ".[postgres]"
 COPY configs ./configs
 RUN useradd --uid 10001 pbmm && mkdir -p storage models && chown pbmm storage

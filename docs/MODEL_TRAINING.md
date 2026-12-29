@@ -1,4 +1,4 @@
-# Pelatihan model
+# Model training
 
 Sistem tetap jalan tanpa model ini. Foreman mengisi score langsung.
 
@@ -25,7 +25,7 @@ python -m pbmm.corrosion.train --data datasets/uji --out runs/uji/korosi.onnx --
     --backbone mobilenet --no-pretrained --size 192 --epochs 12 --lr 0.002
 
 # Tahap A, latihan awal dengan dataset publik Virginia Tech (doi 10.7294/16624663)
-python -m pbmm.corrosion.dataset vt --images unduhan/images --masks unduhan/masks --out datasets/vt
+python -m pbmm.corrosion.dataset vt --images downloads/images --masks downloads/masks --out datasets/vt
 python -m pbmm.corrosion.train --data datasets/vt --out runs/vt/korosi.onnx --data-source publik
 
 # Tahap B, lanjut dengan foto PBMM
@@ -35,7 +35,7 @@ python -m pbmm.corrosion.train --data datasets/pbmm --out models/corrosion.onnx 
 ```
 
 Dataset Virginia Tech berisi foto jembatan, bukan alat berat. Kelasnya dipetakan: Fair menjadi `cat_rusak`, Poor menjadi `karat_permukaan`, Severe menjadi `karat_berat`. Pemetaan ini perkiraan, jadi hanya untuk latihan awal.
-Situsnya tidak bisa dibuka saat paket ini disusun. Cek lisensi dan susunan foldernya di halaman unduhan.
+Situsnya tidak bisa dibuka saat paket ini disusun. Cek lisensi dan susunan foldernya di halaman download.
 
 ### Bandingkan DeepLabV3+ dan U-Net
 

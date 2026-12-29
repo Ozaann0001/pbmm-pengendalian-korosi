@@ -1,4 +1,4 @@
-# Panduan label foto
+# Labeling guide
 
 ## Korosi
 

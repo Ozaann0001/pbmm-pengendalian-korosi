@@ -7,13 +7,13 @@
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![PostgreSQL 16](https://img.shields.io/badge/database-PostgreSQL%2016-4169e1)
 
-![Bulldozer dengan enam zona dan warna corrosion score 0 sampai 4](docs/gambar/enam-zona.svg)
+![Bulldozer dengan enam zona dan warna corrosion score 0 sampai 4](docs/images/six-zones.svg)
 
-## Kenapa dibuat
+## Background
 
 Alat berat yang bekerja di laut terkena garam setiap hari. Tanpa catatan yang seragam, kondisi cat dinilai berbeda oleh setiap orang dan repainting menunggu sampai karatnya terlihat jelas. Sistem ini memakai zona, score, dan tindakan yang sama untuk semua unit.
 
-## Fitur
+## Features
 
 | Fitur | Penjelasan |
 |---|---|
@@ -23,7 +23,7 @@ Alat berat yang bekerja di laut terkena garam setiap hari. Tanpa catatan yang se
 | Laju korosi | Model berbasis fisika (tebal = tebal awal - A x waktu^n) dengan perkiraan awal dari ISO 9223 |
 | Quality check coating | Suhu plat, garam, RH, waktu kering primer, gelembung, dan DFT |
 
-## Cara kerja
+## How it works
 
 ```mermaid
 flowchart LR
@@ -38,13 +38,13 @@ flowchart LR
   A -- Tidak --> D
 ```
 
-## Tampilan
+## Screenshots
 
-<table><tr><td width="68%"><img src="docs/gambar/unit.png" alt="Halaman Unit di laptop"></td><td><img src="docs/gambar/unit-hp.png" alt="Halaman Unit di HP"></td></tr></table>
+<table><tr><td width="68%"><img src="docs/images/unit.png" alt="Halaman Unit di laptop"></td><td><img src="docs/images/unit-mobile.png" alt="Halaman Unit di HP"></td></tr></table>
 
-Kode unit di gambar disamarkan. Isi tiap halaman dijelaskan di [docs/ANTARMUKA.md](docs/ANTARMUKA.md).
+Kode unit di gambar disamarkan. Isi tiap halaman dijelaskan di [docs/USER_INTERFACE.md](docs/USER_INTERFACE.md).
 
-## Mulai
+## Getting started
 
 Butuh Python 3.12 atau lebih baru.
 
@@ -60,7 +60,7 @@ PBMM_DEV=1 uvicorn pbmm.api.app:app --port 8002
 ```
 
 Buka http://localhost:8002. Dashboard masih kosong sampai datanya dimuat.
-`PBMM_DEV=1` membuka semua akses tanpa kunci, jadi pakai hanya di laptop developer.
+`PBMM_DEV=1` membuka semua akses tanpa API key, jadi pakai hanya di laptop developer.
 Di PowerShell, jalankan `$env:PBMM_DEV=1` lebih dulu, lalu perintah `uvicorn` tanpa awalan itu.
 
 ### Memuat data asli
@@ -76,7 +76,7 @@ pbmm import-units data/daftar_unit.csv
 pbmm run-rules
 ```
 
-## Jalankan di server
+## Deployment
 
 ```bash
 cp .env.example .env          # isi POSTGRES_PASSWORD, PBMM_API_KEYS, dan CONFIG_DIR=./data/configs
@@ -84,11 +84,11 @@ docker compose up -d --build
 docker compose ps             # web harus healthy
 ```
 
-Aplikasi hanya terbuka di `127.0.0.1:8002`. Pasang reverse proxy HTTPS di depannya. Backup dan restore ada di [docs/OPERASI.md](docs/OPERASI.md).
+Aplikasi hanya terbuka di `127.0.0.1:8002`. Pasang reverse proxy HTTPS di depannya. Backup dan restore ada di [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Perintah
+## Commands
 
-| Perintah | Kegunaan |
+| Command | Kegunaan |
 |---|---|
 | `pbmm import-units file.csv` | Tambah atau perbarui daftar unit |
 | `pbmm run-rules` | Hitung ulang usulan tindakan |
@@ -105,27 +105,27 @@ Aplikasi hanya terbuka di `127.0.0.1:8002`. Pasang reverse proxy HTTPS di depann
 | Laju korosi | Kode siap. Butuh dua kali pengukuran tebal plat di titik yang sama |
 | Batas DFT dan RH | Masih kosong. Isi dari data sheet cat |
 
-## Dokumentasi
+## Documentation
 
 | Dokumen | Isi |
 |---|---|
-| [ARSITEKTUR](docs/ARSITEKTUR.md) | Arsitektur dan peta kode |
-| [ANTARMUKA](docs/ANTARMUKA.md) | Isi dan pengguna tiap halaman |
-| [API](docs/API.md) | Daftar endpoint dan peran yang boleh memakainya |
-| [PELATIHAN_MODEL](docs/PELATIHAN_MODEL.md) | Latihan model dan laju korosi |
-| [PANDUAN_LABEL](docs/PANDUAN_LABEL.md) | Cara memberi label foto |
-| [OPERASI](docs/OPERASI.md) | Operasi harian, backup, dan restore |
-| [LISENSI](docs/LISENSI.md) | Lisensi kode dan komponen |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Arsitektur dan struktur project |
+| [USER_INTERFACE](docs/USER_INTERFACE.md) | Isi dan pengguna tiap halaman |
+| [API](docs/API.md) | Daftar endpoint dan role yang boleh memakainya |
+| [MODEL_TRAINING](docs/MODEL_TRAINING.md) | Latihan model dan laju korosi |
+| [LABELING_GUIDE](docs/LABELING_GUIDE.md) | Cara memberi label foto |
+| [OPERATIONS](docs/OPERATIONS.md) | Operasi harian, backup, dan restore |
+| [LICENSES](docs/LICENSES.md) | Lisensi kode dan komponen |
 
-Cara ikut mengembangkan ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan celah keamanan di [SECURITY.md](SECURITY.md), dan riwayat perubahan di [CHANGELOG.md](CHANGELOG.md).
+Cara ikut mengembangkan ada di [CONTRIBUTING.md](CONTRIBUTING.md), pelaporan vulnerability di [SECURITY.md](SECURITY.md), dan riwayat perubahan di [CHANGELOG.md](CHANGELOG.md).
 
-## Sistem terkait
+## Related repositories
 
 Setiap sistem berdiri sendiri, dengan database dan dashboard sendiri.
 
 - [PBMM Sistem Maintenance](https://github.com/Ozaann0001/pbmm-sistem-maintenance)
 - [PBMM Computer Vision QHSE](https://github.com/Ozaann0001/pbmm-computer-vision-qhse)
 
-## Lisensi
+## License
 
-Belum ada lisensi terbuka untuk kode di repository ini. Kode boleh dibaca, tetapi pemakaian di luar perusahaan perlu izin pemiliknya. Komponen pihak ketiga mengikuti lisensinya masing-masing, lihat [docs/LISENSI.md](docs/LISENSI.md).
+Belum ada lisensi terbuka untuk kode di repository ini. Kode boleh dibaca, tetapi pemakaian di luar perusahaan perlu izin pemiliknya. Komponen pihak ketiga mengikuti lisensinya masing-masing, lihat [docs/LICENSES.md](docs/LICENSES.md).
