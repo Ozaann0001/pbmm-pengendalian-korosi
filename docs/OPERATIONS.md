@@ -54,3 +54,11 @@ Simpan backup di server lain dengan akses terbatas.
 | Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |
 | Foto selalu ditolak | Turunkan `min_sharpness` di `configs/corrosion.yaml` sesuai contoh foto lapangan |
 | Tulisan "Belum ada model yang disetujui" di halaman Verifikasi | Model belum ada di `models/corrosion.onnx`, atau model itu dari gambar buatan |
+
+## Memperbarui dependency
+
+Versi semua paket dikunci di `requirements.lock`, supaya server, CI, dan laptop developer memakai versi yang sama. Untuk memperbarui, jalankan perintah ini, lalu jalankan test sebelum commit.
+
+```bash
+uv pip compile pyproject.toml --extra postgres --extra dev --extra train --universal --python-version 3.13 --no-header --no-annotate --upgrade -o requirements.lock
+```

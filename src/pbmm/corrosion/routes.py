@@ -1,10 +1,11 @@
 """API korosi: foto inspeksi, corrosion score, dan quality check coating."""
 
 from datetime import date
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -42,7 +43,7 @@ def history(unit: str, s: Session = Depends(get_session), _: User = Depends(curr
 
 @router.post("/api/corrosion/inspections")
 def add_inspection(
-    unit: str = Form(), zone: int = Form(), taken: date = Form(), hm: float | None = Form(None), photo: UploadFile = File(),
+    unit: str = Form(), zone: int = Form(), taken: date = Form(), hm: float | None = Form(None, ge=0, allow_inf_nan=False), photo: UploadFile = File(),
     s: Session = Depends(get_session), _: User = Depends(need("mekanik", "foreman")),
 ) -> dict:
     data = photo.file.read(MAX_PHOTO + 1)
@@ -70,6 +71,7 @@ def verify(row_id: int, body: ScoreIn, s: Session = Depends(get_session), user: 
 
 
 class CoatingIn(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     unit: str
     zone: int = Field(ge=1, le=6)
     mo_no: str = Field(min_length=1, max_length=32)
@@ -79,12 +81,14 @@ class CoatingIn(BaseModel):
     rh_pct: float | None = Field(default=None, ge=0, le=100)
     primer_dry_hours: float | None = Field(default=None, ge=0)
     bubbles: bool | None = None
-    dft_um: list[float] = []
+    dft_um: list[Annotated[float, Field(ge=0)]] = Field(default=[], max_length=200)
     after_photo: str | None = None
 
 
 @router.post("/api/corrosion/coatings")
 def add_coating(body: CoatingIn, s: Session = Depends(get_session), _: User = Depends(need("foreman", "planner"))) -> dict:
+    if body.done > date.today():
+        raise HTTPException(422, "Tanggal di masa depan")
     data = body.model_dump(exclude={"unit", "zone", "mo_no", "done"})
     job = service.save_coating(s, unit_code(s, body.unit), body.zone, body.mo_no, body.done, data)
     return {"id": job.id, "passed": job.passed, "findings": job.findings}

@@ -52,7 +52,7 @@ Butuh Python 3.12 atau lebih baru.
 git clone https://github.com/Ozaann0001/pbmm-pengendalian-korosi.git
 cd pbmm-pengendalian-korosi
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -c requirements.lock -e ".[dev]"
 pytest -q
 
 pbmm init

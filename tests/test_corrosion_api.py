@@ -1,3 +1,7 @@
+import json
+from datetime import date, timedelta
+
+import pytest
 from conftest import key
 from test_corrosion import GOOD, jpg, photo
 
@@ -39,3 +43,11 @@ def test_history_keeps_older_photos(web):
     assert [r["taken"] for r in rows] == ["2026-12-01", "2026-11-01"]
     assert len(web.get("/api/corrosion/inspections", headers=key("spv")).json()) == 1
     assert web.get("/api/corrosion/config", headers=key("spv")).json()["coating"]["primer_dry_hours"] == 18
+
+
+@pytest.mark.parametrize("bad", ['"dft_um": [-5]', '"dft_um": [NaN]', '"plate_temp_c": Infinity', f'"done": "{date.today() + timedelta(days=2)}"'])
+def test_impossible_coating_values_are_refused(web, bad):
+    body = json.dumps({"unit": "WL-82", "zone": 3, "mo_no": "1", "done": "2026-12-10", **GOOD})[:-1] + f", {bad}}}"
+    r = web.post("/api/corrosion/coatings", headers={**key("foreman"), "Content-Type": "application/json"}, content=body)
+    assert r.status_code == 422
+    assert web.get("/api/corrosion/coatings", headers=key("foreman")).json() == []
