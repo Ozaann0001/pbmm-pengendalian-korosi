@@ -9,6 +9,8 @@ from ..core.db import Base
 
 
 class CorrosionInspection(Base):
+    """Foto inspeksi per zona, usulan model, dan score dari Foreman."""
+
     __tablename__ = "corrosion_inspections"
     id: Mapped[int] = mapped_column(primary_key=True)
     unit: Mapped[str] = mapped_column(ForeignKey("units.code"), index=True)
@@ -43,6 +45,8 @@ class ThicknessReading(Base):
 
 
 class CoatingJob(Base):
+    """Hasil quality check setelah repainting."""
+
     __tablename__ = "coating_jobs"
     id: Mapped[int] = mapped_column(primary_key=True)
     unit: Mapped[str] = mapped_column(ForeignKey("units.code"), index=True)

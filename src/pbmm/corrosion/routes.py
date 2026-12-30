@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from ..api.auth import User, current_user, need
 from ..api.deps import get_session, image_file, row_dict, unit_code
-from ..core import config
+from ..core import config, db
 from . import rate_model, score, service
 from .tables import CoatingJob, CorrosionInspection, ThicknessReading
 
@@ -87,7 +87,7 @@ class CoatingIn(BaseModel):
 
 @router.post("/api/corrosion/coatings")
 def add_coating(body: CoatingIn, s: Session = Depends(get_session), _: User = Depends(need("foreman", "planner"))) -> dict:
-    if body.done > date.today():
+    if body.done > db.today():
         raise HTTPException(422, "Tanggal di masa depan")
     data = body.model_dump(exclude={"unit", "zone", "mo_no", "done"})
     job = service.save_coating(s, unit_code(s, body.unit), body.zone, body.mo_no, body.done, data)
@@ -113,7 +113,7 @@ def add_thickness(body: ThicknessIn, s: Session = Depends(get_session), user: Us
     unit, point = unit_code(s, body.unit), " ".join(body.point.split()).upper()
     if body.zone not in config.load("corrosion")["thickness"]["zones"]:
         raise HTTPException(422, "Tebal plat tidak diukur di zona ini")
-    if body.day > date.today():
+    if body.day > db.today():
         raise HTTPException(422, "Tanggal di masa depan")
     if not point:
         raise HTTPException(422, "Nama titik kosong")
@@ -127,7 +127,7 @@ def add_thickness(body: ThicknessIn, s: Session = Depends(get_session), user: Us
 
 @router.get("/api/corrosion/thickness/{unit}")
 def get_thickness(unit: str, s: Session = Depends(get_session), _: User = Depends(current_user)) -> dict:
-    return rate_model.forecast(s, unit_code(s, unit), date.today())
+    return rate_model.forecast(s, unit_code(s, unit), db.today())
 
 
 @router.get("/api/images/photo/{row_id}")

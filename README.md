@@ -109,6 +109,8 @@ Aplikasi hanya terbuka di `127.0.0.1:8002`. Pasang reverse proxy HTTPS di depann
 
 | Dokumen | Isi |
 |---|---|
+| [PRD](docs/PRD.md) | Tujuan, pengguna, contoh input dan output, serta batas cakupan |
+| [SCHEMA](docs/SCHEMA.md) | Semua tabel dan kolom database |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Arsitektur dan struktur project |
 | [USER_INTERFACE](docs/USER_INTERFACE.md) | Isi dan pengguna tiap halaman |
 | [API](docs/API.md) | Daftar endpoint dan role yang boleh memakainya |

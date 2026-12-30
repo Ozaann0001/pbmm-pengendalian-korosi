@@ -1,9 +1,11 @@
 import json
-from datetime import date, timedelta
+from datetime import timedelta
 
 import pytest
 from conftest import key
 from test_corrosion import GOOD, jpg, photo
+
+from pbmm.core import db
 
 
 def test_corrosion_flow(web):
@@ -45,7 +47,7 @@ def test_history_keeps_older_photos(web):
     assert web.get("/api/corrosion/config", headers=key("spv")).json()["coating"]["primer_dry_hours"] == 18
 
 
-@pytest.mark.parametrize("bad", ['"dft_um": [-5]', '"dft_um": [NaN]', '"plate_temp_c": Infinity', f'"done": "{date.today() + timedelta(days=2)}"'])
+@pytest.mark.parametrize("bad", ['"dft_um": [-5]', '"dft_um": [NaN]', '"plate_temp_c": Infinity', f'"done": "{db.today() + timedelta(days=2)}"'])
 def test_impossible_coating_values_are_refused(web, bad):
     body = json.dumps({"unit": "WL-82", "zone": 3, "mo_no": "1", "done": "2026-12-10", **GOOD})[:-1] + f", {bad}}}"
     r = web.post("/api/corrosion/coatings", headers={**key("foreman"), "Content-Type": "application/json"}, content=body)

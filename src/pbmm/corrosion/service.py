@@ -10,7 +10,7 @@ import cv2
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..core import config
+from ..core import config, db
 from ..core.alerts import Finding
 from ..core.db import Unit, now
 from . import photo_qc, score
@@ -39,7 +39,7 @@ def save_photo(s: Session, unit: str, zone: int, taken: date, hm: float | None, 
     zone_name = score.zone_name(zone)
     if s.get(Unit, unit) is None:
         raise ValueError(f"Unit {unit} tidak ada di daftar unit")
-    if taken > date.today():
+    if taken > db.today():
         raise ValueError("Tanggal foto di masa depan")
     digest = hashlib.sha256(data).hexdigest()
     old = s.scalars(select(CorrosionInspection).where(CorrosionInspection.sha256 == digest)).first()

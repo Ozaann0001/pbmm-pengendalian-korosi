@@ -1,6 +1,6 @@
 // Kartu inspeksi korosi. Foto diambil di samping unit lewat HP, lalu Foreman memberi score.
 // Pilihan foto asli dan peta kerusakan mengikuti dokumentasi corrosion_cs_classification (gambar Base dan Overlay).
-import { $, act, api, ask, can, day, el, fmt, picture, router, state, svg, toast, today } from "./ui.js";
+import { $, act, age, api, ask, can, day, el, fmt, oldest, picture, router, state, svg, toast, today } from "./ui.js";
 
 const PAGES = { unit: ["Unit", unit], verifikasi: ["Verifikasi", verify], armada: ["Armada", fleet], coating: ["Coating", coating], tindakan: ["Tindakan", actions] };
 let cfg, units, tapped;
@@ -226,9 +226,9 @@ async function actions() {
   return [
     el("div", { class: "head" }, el("div", {}, el("h2", {}, "Tindakan"), el("p", { class: "muted", style: "margin:0" }, "Usulan MO hanya berasal dari score yang sudah diberikan Foreman.")),
       can("planner", "spv", "sistem") && el("button", { onclick: act(async () => { await api("rules/run", { method: "POST" }); await state.show(); toast("Tindakan sudah dihitung ulang."); }) }, "Hitung ulang")),
-    rows.length ? el("div", { class: "sheet" }, el("ul", { class: "log" }, rows.map((a) => {
+    rows.length ? el("div", { class: "sheet" }, el("ul", { class: "log" }, oldest(rows).map((a) => {
       const n = /^score_(\d)$/.exec(a.rule)?.[1];
-      return el("li", { style: "flex-wrap:wrap" }, chip(n ? { score: Number(n) } : { score: null }), el("span", { style: "flex:1 1 240px" }, el("b", {}, `${a.subject}. `), a.message, el("br"), el("span", { class: "muted" }, `PIC ${a.pic}. ${a.status === "ack" ? `Dikerjakan ${a.handled_by}.` : a.source}`)),
+      return el("li", { style: "flex-wrap:wrap" }, chip(n ? { score: Number(n) } : { score: null }), el("span", { style: "flex:1 1 240px" }, el("b", {}, `${a.subject}. `), a.message, el("br"), el("span", { class: "muted" }, `PIC ${a.pic}. ${age(a.created)}. ${a.status === "ack" ? `Dikerjakan ${a.handled_by}.` : a.source}`)),
         a.rule === "verify" ? el("a", { class: "btn", href: "#verifikasi" }, "Beri score") : el("span", { class: "row" }, a.status === "open" && el("button", { onclick: move(a, "ack") }, "Kerjakan"), el("button", { onclick: move(a, "closed") }, "Tutup")));
     }))) : el("p", { class: "empty" }, "Tidak ada tindakan aktif. Tindakan muncul setelah Foreman memberi score 2 atau lebih."),
   ];

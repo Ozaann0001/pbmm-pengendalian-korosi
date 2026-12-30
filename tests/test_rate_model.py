@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import numpy as np
 from conftest import key
 
-from pbmm.core import config
+from pbmm.core import config, db
 from pbmm.corrosion import rate_model
 
 T0 = date(2024, 1, 1)
@@ -44,7 +44,7 @@ def test_evaluasi_dengan_data_buatan():
 
 def test_alur_pengukuran(web, monkeypatch):
     post = lambda **k: web.post("/api/corrosion/thickness", headers=key("mekanik"), json={"unit": "WL 82", "zone": 3, "point": "kiri 1", **k})  # noqa: E731
-    today = date.today()
+    today = db.today()
     first, later = str(today - timedelta(days=400)), str(today - timedelta(days=10))
     assert post(day=first, mm=10).status_code == 200
     get = lambda: web.get("/api/corrosion/thickness/WL-82", headers=key("spv")).json()["points"][0]  # noqa: E731
